@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <title>華語生詞學習閃卡 - A1級基礎生詞版</title>
+    <title>華語生詞學習閃卡 - 同步版</title>
     <style>
         :root {
             --primary-color: #4a90e2;
@@ -40,7 +40,17 @@
         
         .card-back { transform: rotateY(180deg); justify-content: flex-start; }
         .word-main { font-size: 32px; color: var(--primary-color); margin-bottom: 2px; }
-        .pinyin { font-size: 16px; color: #666; margin-bottom: 5px; }
+        
+        /* 核心優化：主要生詞拼音字體 */
+        .pinyin { 
+            font-family: "Segoe UI", "Arial", "Lucida Sans Unicode", sans-serif;
+            font-size: 20px; 
+            color: #1a252f; 
+            margin-bottom: 5px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
         .pos { font-size: 11px; color: #fff; background: #e67e22; padding: 2px 10px; border-radius: 10px; display: inline-block; margin-bottom: 5px; font-weight: bold; }
         .image-display-box { width: 100%; height: 180px; margin: 5px 0; border-radius: 12px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; border: 1px solid #eee; }
         .image-display-box img { width: 100%; height: 100%; object-fit: contain; }
@@ -48,8 +58,18 @@
         .sentence-box { background: var(--sentence-box-bg); padding: 12px; border-radius: 15px; text-align: left; width: 100%; flex-grow: 1; overflow-y: auto; margin-top: 5px; }
         .sentence-item { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e0e6ed; }
         .sentence-cn { font-size: 19px; line-height: 1.3; color: #000; font-weight: bold; }
-        .sentence-en { font-size: 14px; color: #444; margin-bottom: 3px; font-weight: 500; }
-        .sentence-pinyin { font-size: 13px; color: #555; font-style: italic; }
+        .sentence-en { font-size: 14px; color: #444; margin-bottom: 3px; font-weight: 500; font-family: sans-serif; }
+        
+        /* 核心優化：例句拼音字體 */
+        .sentence-pinyin { 
+            font-family: "Segoe UI", "Arial", "Lucida Sans Unicode", sans-serif;
+            font-size: 15px; 
+            color: #1a252f; 
+            font-style: normal;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
         
         .controls { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
         button { padding: 10px 18px; font-size: 15px; border-radius: 50px; border: none; background-color: var(--primary-color); color: white; cursor: pointer; font-family: "標楷體"; }
@@ -83,19 +103,19 @@
         <button id="randomBtn" onclick="shuffleCards()">Shuffle</button>
         <button id="nextBtn" onclick="nextCard()">下一張</button>
     </div>
-    <div class="progress" id="progress">1 / 9</div>
+    <div class="progress" id="progress">1 / 10</div>
 
     <script>
         let vocabulary = [
-            { trad: "很", simp: "", pinyin: "hěn", pos: "(Adv)", en: "very", img: "很", prompt: "(Watercolor illustration). A person standing next to a very large, impressive car, looking amazed by its big size. Large, stylized character '很' (hěn) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "這台車子很大。", py: "Zhè tái chēzi hěn dà.", en: "This car is very big." }] },
-            { trad: "多", simp: "", pinyin: "duō", pos: "(Vs-pred)", en: "many", img: "多", prompt: "(Watercolor illustration). A smiling young woman sitting at a table spread with a large number of printed photographs, looking happily at them. Large, stylized character '多' (duō) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "她有很多照片。", py: "Tā yǒu hěn duō zhàopiàn.", en: "She has many photos." }] },
-            { trad: "照相", simp: "", pinyin: "zhàoxiàng", pos: "(V-sep)", en: "to take a photo", img: "照相", prompt: "(Watercolor illustration). A group of happy friends gathering together smiling, while one person in the front holds up a camera to take a picture of them all. Large, stylized character '照相' (zhàoxiàng) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "我們來照相。", py: "Wǒmen lái zhàoxiàng.", en: "Let's take a photo." }] },
-            { trad: "好", simp: "", pinyin: "hǎo", pos: "(Ptc)", en: "OK", img: "好", prompt: "(Watercolor illustration). Two friends sitting comfortably at a table. One person is offering a steaming cup of tea to the other with a warm, inviting, and questioning expression. Large, stylized character '好' (hǎo) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "我們來喝茶，好嗎？", py: "Wǒmen lái hē chá, hǎo ma?", en: "Let's drink tea, OK?" }] },
-            { trad: "書", simp: "书", pinyin: "shū", pos: "(N)", en: "book", img: "書", prompt: "(Watercolor illustration). A single, brightly colored book resting on a simple wooden desk, with a hand gently pointing towards it. Large, stylized character '書' (shū) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "這裡有一本書。", py: "Zhèlǐ yǒu yī běn shū.", en: "Here is a book." }] },
-            { trad: "看書", simp: "看书", pinyin: "kànshū", pos: "(V-sep)", en: "to read a book", img: "看書", prompt: "(Watercolor illustration). A father figure sitting comfortably in a cozy chair, happily reading a book. Large, stylized character '看書' (kànshū) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "爸爸喜歡看書。", py: "Bàba xǐhuān kànshū.", en: "Dad likes to read books." }] },
-            { trad: "好看", simp: "", pinyin: "hǎokàn", pos: "(Vs)", en: "good-looking / interesting", img: "好看", prompt: "(Watercolor illustration). A person engrossed in reading a book, with an expression of great interest, joy, and fascination on their face. Large, stylized character '好看' (hǎokàn) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "這本書很好看。", py: "Zhè běn shū hěn hǎokàn.", en: "This book is very interesting / good to read." }] },
-            { trad: "請進", simp: "请进", pinyin: "qǐng jìn", pos: "(Phrase)", en: "Please come in!", img: "請進", prompt: "(Watercolor illustration). A student standing by an open door, respectfully gesturing with their hand for a teacher to enter the room. Large, stylized character '請進' (qǐng jìn) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "老師，請進。", py: "Lǎoshī, qǐng jìn.", en: "Teacher, please come in." }] },
-            { trad: "都", simp: "", pinyin: "dōu", pos: "(Adv)", en: "all, both", img: "都", prompt: "(Watercolor illustration). A group of people holding a Japanese flag or wearing traditional Japanese clothing, smiling happily together to show they share the same nationality. Large, stylized character '都' (dōu) is placed in the top-center in traditional KaiTi font.", sentences: [{ cn: "我們都是日本人。", py: "Wǒmen dōu shì Rìběn rén.", en: "We are all Japanese." }] }
+            { trad: "很", simp: "", pinyin: "hěn", pos: "Adv", en: "very", img: "很", prompt: "A vibrant watercolor illustration of a beautiful, cozy house. At the top center, the Traditional Chinese characters '很' in large Kaiti font. Soft textures, warm and bright colors.", sentences: [{ cn: "你家很漂亮！", py: "Nǐ jiā hěn piàoliàng!", en: "Your house is very beautiful!" }] },
+            { trad: "多", simp: "", pinyin: "duō", pos: "Vs-pred", en: "many", img: "多", prompt: "A delicate watercolor illustration showing an open, decorative photo album with numerous joyful photos. At the top center, the Traditional Chinese character '多' in large Kaiti font. Light, breezy artistic style.", sentences: [{ cn: "我有很多照片。", py: "Wǒ yǒu hěn duō zhàopiàn.", en: "I have many photos." }] },
+            { trad: "照相", simp: "", pinyin: "zhàoxiàng", pos: "V-sep", en: "to take a photo", img: "照相", prompt: "A heartwarming watercolor illustration of a group of friends gathering and smiling, with one holding a camera and a thought bubble over their head with a question mark. At the top center, the Traditional Chinese characters '照相' in large Kaiti font.", sentences: [{ cn: "我們來照相，好嗎？", py: "Wǒmen lái zhàoxiàng, hǎo ma?", en: "Let's take a photo, okay?" }] },
+            { trad: "好", simp: "", pinyin: "hǎo", pos: "Ptc", en: "OK", img: "好", prompt: "A watercolor illustration of a person nodding with a smile, while the group from the previous scene starts to pose for a photo. The scene is full of warmth. At the top center, the Traditional Chinese character '好' in large Kaiti font.", sentences: [{ cn: "好，我們來照相。", py: "Hǎo, wǒmen lái zhàoxiàng.", en: "OK, let's take a photo." }] },
+            { trad: "書", simp: "书", pinyin: "shū", pos: "N", en: "book", img: "書", prompt: "A clear watercolor illustration of a single, classic-style book lying on a minimalist wooden table. The focus is on the single book. At the top center, the Traditional Chinese character '書' in large Kaiti font. Soft lighting, cozy study atmosphere.", sentences: [{ cn: "這是一本書。", py: "Zhè  shì yì běn shū.", en: "This is a book." }] },
+            { trad: "看書", simp: "看书", pinyin: "kànshū", pos: "V-sep", en: "to read", img: "看書", prompt: "A cozy watercolor illustration of an older sister, with a warm smile, sitting in a comfortable armchair and completely absorbed in a book. A soft glow surrounds her. At the top center, the Traditional Chinese characters '看書' in large Kaiti font. Calm and peaceful aesthetics.", sentences: [{ cn: "我姐姐很喜歡看書。", py: "Wǒ jiějie hěn xǐhuān kànshū.", en: "My older sister likes reading books very much." }] },
+            { trad: "好看", simp: "", pinyin: "hǎokàn", pos: "Vs", en: "good-looking", img: "好看", prompt: "A watercolor illustration of a beautiful family landscape photograph inside a clean frame. At the top center, the Traditional Chinese characters '好看' in large Kaiti font. Artistic, delicate brush textures.", sentences: [{ cn: "這張照片很好看。", py: "Zhè zhāng zhàopiàn hěn hǎokàn.", en: "This photo looks very nice." }] },
+            { trad: "都", simp: "", pinyin: "dō", pos: "Adv", en: "all, both", img: "都", prompt: "A colorful watercolor illustration of a diverse group of people, with background elements subtly hinting at Japan (e.g., Mount Fuji peak in the distance), all smiling and nodding, with a subtle aura suggesting 'togetherness'. At the top center, the Traditional Chinese character '都' in large Kaiti font. Friendly, collaborative, and warm colors.", sentences: [{ cn: "我們都是日本人。", py: "Wǒmen dōu  shì Rìběnrén.", en: "We are all Japanese." }] },
+            { trad: "請進", simp: "请进", pinyin: "qǐng jìn", pos: "Phrase", en: "Please come in!", img: "請進", prompt: "A watercolor illustration of a wooden front door of a welcoming house swinging open, with a friendly host gesturing inside. At the top center, the Traditional Chinese characters '請進' in large Kaiti font. Warm, inviting, soft lighting.", sentences: [{ cn: "歡迎來到我家，請進！", py: "Huānyíng láidào wǒ jiā, qǐng jìn!", en: "Welcome to my house, please come in!" }] }
         ];
 
         let currentIndex = 0;
@@ -132,14 +152,9 @@
             
             const backImg = document.getElementById('back-img');
             backImg.src = `${data.img}.jfif`; 
-            
             backImg.onerror = function() { 
-                if (this.src.endsWith('.jfif') || this.src.includes('.jfif?')) {
-                    this.src = `${data.img}.jpg`;
-                } else {
-                    this.onerror = null; 
-                    this.alt = "Prompt: " + data.prompt; 
-                }
+                this.alt = "Prompt: " + data.prompt; 
+                this.src = "https://via.placeholder.com/300x180?text=No+Image";
             };
 
             document.getElementById('progress').innerText = `${currentIndex + 1} / ${vocabulary.length}`;
